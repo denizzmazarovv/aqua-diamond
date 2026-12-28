@@ -189,7 +189,7 @@ PRIV_CSS = """:root{--bg:#eef5f5;--surface:#fff;--ink:#0b2629;--muted:#4b6669;--
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:32px}
 header a{color:var(--accent);font-weight:600;text-decoration:none}nav.l{display:flex;gap:12px;font:500 13px/1 "JetBrains Mono",monospace}
 nav.l a[aria-current]{color:var(--ink)}
-h1{font:800 italic clamp(40px,7vw,64px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:0 0 12px;text-wrap:balance}
+h1{overflow-wrap:anywhere;font:800 italic clamp(32px,10vw,64px)/.9 "Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;text-transform:uppercase;margin:0 0 12px;text-wrap:balance}
 .ver{font:500 13px/1.4 "JetBrains Mono",monospace;color:var(--muted);margin:0 0 32px}
 h2{font-size:20px;margin:36px 0 10px}p{margin:0 0 12px;color:var(--ink)}a{color:var(--accent)}
 footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}"""

@@ -2,6 +2,8 @@ const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();
 const p=await b.newPage({viewport:{width:1200,height:630},colorScheme:'light'});
 await p.goto('file://'+process.cwd()+'/site/index.html');await p.waitForTimeout(800);
+// без доступа к Google Fonts: OG_FONTS=файл.css с @font-face, чтобы картинка была в фирменных шрифтах
+if(process.env.OG_FONTS)await p.evaluate(async c=>{const f=document.createElement('style');f.textContent=c;document.documentElement.append(f);await Promise.all(['italic 800 40px "Sofia Sans Extra Condensed"','700 40px "Sofia Sans Extra Condensed"','400 16px "Golos Text"','500 16px "JetBrains Mono"'].map(x=>document.fonts.load(x,'Розлив 300 AQUA')))},require('fs').readFileSync(process.env.OG_FONTS,'utf8'));
 await p.evaluate(()=>{
   const cans=['anarfresh-045','mustang-classic','moxito-lime'].map((f,i)=>'<img src="img/'+f+'.webp" style="height:'+(i==1?400:350)+'px;filter:drop-shadow(0 18px 16px rgba(3,30,33,.3))">').join('');
   document.body.innerHTML=`<div style="width:1200px;height:630px;box-sizing:border-box;padding:64px 0 0 72px;display:grid;grid-template-columns:620px 1fr;background:radial-gradient(60% 90% at 82% 50%,#bfe1e5,#eef5f5 72%);overflow:hidden;font-family:var(--body);color:#0b2629">
