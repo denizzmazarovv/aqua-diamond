@@ -241,10 +241,16 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
 
 /* what we bottle */
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-.cat{border-radius:var(--r);padding:22px;display:grid;grid-template-rows:200px auto 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);min-width:0}
-.cat .art{border-radius:16px;display:flex;align-items:flex-end;justify-content:center;gap:4%;padding:18px 12px 0;overflow:hidden}
-.cat .art img{display:block;height:94%;width:auto;max-width:34%;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25))}
-.cat .a-water img{max-width:46%}
+.cat{border-radius:var(--r);padding:22px;display:grid;grid-template-rows:232px auto 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);min-width:0}
+/* банки одной высоты; если ряд не влезает, они слегка заходят друг за друга */
+.cat .art{container-type:inline-size;border-radius:16px;display:flex;align-items:flex-end;justify-content:center;padding:18px 10px 14px;overflow:hidden}
+.cat .art img{--c:min(190px,70cqw);display:block;flex:none;height:var(--c);width:auto;position:relative;filter:drop-shadow(0 10px 10px rgba(0,0,0,.25));transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
+.cat .art img+img{margin-left:min(12px,calc((100cqw - 4*.382*var(--c))/3))}
+.cat .art img:nth-child(2),.cat .art img:nth-child(3){z-index:1}
+.cat .art .s33{height:calc(var(--c)*.73)}
+.cat .a-water img{height:min(196px,84cqw)}
+.cat .a-water img+img{margin-left:5%}
+@media (hover:hover){.cat .art img:hover{z-index:2;transform:translateY(-6px) scale(1.04)}}
 .cat .k{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
 .cat .txt{display:grid;gap:10px;align-content:start}
 .cat h3{font:800 40px/.9 var(--display);font-style:italic;text-transform:uppercase}
@@ -599,7 +605,7 @@ html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html
     </div>
     <div class="cats">
       <article class="cat">
-        <div class="art a-energy"><img width="300" height="786" src="../img/mustang-classic.webp" alt="Mustang Energy Classic 0,45 l" loading="lazy" decoding="async"><img width="300" height="786" src="../img/mustang-exotic.webp" alt="Mustang Energy Exotic 0,45 l" loading="lazy" decoding="async"></div>
+        <div class="art a-energy"><img width="300" height="786" src="../img/mustang-classic.webp" alt="Mustang Energy Classic 0,45 L" loading="lazy" decoding="async"><img width="277" height="786" src="../img/khabib-energy.webp" alt="Khabib Energy Drink 0,45 L" loading="lazy" decoding="async"><img width="300" height="786" src="../img/mustang-exotic.webp" alt="Mustang Energy Exotic 0,45 L" loading="lazy" decoding="async"><img width="294" height="786" src="../img/bigbear-ginseng.webp" alt="Big Bear Ginseng Energy Drink 0,45 L" loading="lazy" decoding="async"></div>
         <span class="k" data-i18n="c1.k">Banka</span>
         <div class="txt">
           <h3 data-i18n="c1.t">Energetiklar</h3>
@@ -608,7 +614,7 @@ html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html
         </div>
       </article>
       <article class="cat">
-        <div class="art a-lemon"><img width="300" height="786" src="../img/anarfresh-045.webp" alt="Anarfresh anor 0,45 l" loading="lazy" decoding="async"><img width="300" height="786" src="../img/xurmofresh.webp" alt="Xurmofresh xurmo 0,45 l" loading="lazy" decoding="async"><img width="300" height="786" src="../img/moxito-strawberry.webp" alt="Moxito Lime &amp; Strawberry 0,45 l" loading="lazy" decoding="async"></div>
+        <div class="art a-lemon"><img width="300" height="786" src="../img/anarfresh-045.webp" alt="Anarfresh 0,45 L" loading="lazy" decoding="async"><img width="300" height="786" src="../img/xurmofresh.webp" alt="Xurmofresh 0,45 L" loading="lazy" decoding="async"><img width="300" height="786" src="../img/moxito-strawberry.webp" alt="Moxito Lime &amp; Strawberry 0,45 L" loading="lazy" decoding="async"><img width="280" height="536" src="../img/bigbear-lemonade.webp" alt="Big Bear Lemonade 0,33 L" loading="lazy" decoding="async" class="s33"></div>
         <span class="k" data-i18n="c2.k">Banka</span>
         <div class="txt">
           <h3 data-i18n="c2.t">Limonadlar</h3>
