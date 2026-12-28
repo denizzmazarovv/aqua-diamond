@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" data-lang="ru" data-base="./"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CegT5RY4aNBHqnbBDgfBoo92r2ZRJhfaG9sTUM2rajE=' 'sha256-kBLECfQVhmvQnerffM4YzCQBwU6I578iePUu7FuFr98=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kBLECfQVhmvQnerffM4YzCQBwU6I578iePUu7FuFr98=' 'sha256-zjQwicULpUDr9ZzeaVspB7R3H43WezZ6jZrJSp4aVgE=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 (function () {
@@ -176,42 +176,52 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
 .price .hl span{color:inherit}
 @media (max-width:520px){.price{width:100%;flex-wrap:nowrap}.price div{flex:1 1 0;padding:12px 14px}.price b{font-size:30px}.price div:nth-child(3){display:none}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
-.stage{position:relative;min-height:520px;display:grid;place-items:end center;min-width:0}
+.stage{--h:min(470px,56vw);--u:5.2px;position:relative;min-height:520px;display:grid;place-items:end center;min-width:0}
 /* первый экран: двигаются только transform и opacity (это считает видеокарта), вне экрана всё на паузе */
 .stage .gem-w{position:absolute;inset:6% 6% 4%;animation:gemIn .9s cubic-bezier(.2,1.2,.35,1) both}
 .gem-f{width:100%;height:100%;transform-origin:50% 60%;will-change:transform;animation:gem 11s 1s ease-in-out infinite}
 .stage .gem{width:100%;height:100%;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 26%,var(--ice)),color-mix(in srgb,var(--accent) 6%,var(--ice)));clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%)}
-.stage .glow{position:absolute;inset:-6% -8%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 48%,transparent),transparent);opacity:.45;animation:glow 5s ease-in-out infinite}
+.glow{position:absolute;inset:-8% -10%;opacity:0;transition:opacity 1s}
+.glow.on{opacity:1}
+.glow i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,var(--g),transparent);animation:glow 4.4s ease-in-out infinite}
 .rings{position:absolute;left:0;right:0;bottom:-3%;height:15%;pointer-events:none}
 .rings i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent);opacity:0;animation:ring 4.5s ease-out infinite}
 .rings i:nth-child(2){animation-delay:1.5s}
 .rings i:nth-child(3){animation-delay:3s}
-.hero-cans{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;padding-bottom:14px}
-.can{position:relative;z-index:1;flex:none;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
-.can.main{z-index:2;transform:translate(calc(var(--mx,0)*16px),calc(var(--my,0)*9px))}
-.can.l{transform:translate(calc(var(--mx,0)*-10px),calc(var(--my,0)*-6px)) rotate(-7deg) translate(18%,2%)}
-.can.r{transform:translate(calc(var(--mx,0)*-10px),calc(var(--my,0)*-6px)) rotate(7deg) translate(-18%,2%)}
+.hero-cans{position:relative;z-index:2;width:100%;height:calc(var(--h) + 14px);transform:translate(calc(var(--mx,0)*14px),calc(var(--my,0)*8px));transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+/* три места: спереди, слева, справа. Скрипт меняет только data-pos, едет transform */
+.can{position:absolute;left:50%;bottom:14px;margin-left:calc(var(--h)*-.191);transform-origin:50% 100%;transition:transform .95s cubic-bezier(.5,.05,.15,1.12);cursor:pointer}
+.can[data-pos="c"]{z-index:3}
+.can[data-pos="l"]{z-index:1;transform:translate(-78%,1%) rotate(-7deg) scale(.86)}
+.can[data-pos="r"]{z-index:2;transform:translate(78%,1%) rotate(7deg) scale(.86)}
 .can-in,.can-fl{display:block}
 .can-in{animation:canUp 1s .1s cubic-bezier(.2,1.25,.35,1) both}
-.can.l .can-in{--from:62%;--spin:16deg;animation-name:canFan;animation-delay:.45s}
-.can.r .can-in{--from:-62%;--spin:-16deg;animation-name:canFan;animation-delay:.55s}
-.can-fl{position:relative;transform-origin:50% 100%;will-change:transform;animation:float 4.6s 1.2s ease-in-out infinite}
-.can.l .can-fl{--sway:-2.2deg;animation-duration:5.4s;animation-delay:1.7s}
-.can.r .can-fl{--sway:2.2deg;animation-duration:5s;animation-delay:2.2s}
-.can img{display:block;height:min(470px,56vw);width:auto;filter:drop-shadow(0 24px 22px rgba(3,30,33,.32))}
-.can.side img{height:min(410px,49vw)}
+.can:nth-child(1) .can-in{--from:62%;--spin:16deg;animation-name:canFan;animation-delay:.45s}
+.can:nth-child(3) .can-in{--from:-62%;--spin:-16deg;animation-name:canFan;animation-delay:.55s}
+.can-fl{position:relative;transform-origin:50% 100%;will-change:transform;animation:float 4.2s 1.2s ease-in-out infinite}
+.can:nth-child(1) .can-fl{--sway:-2deg;animation-duration:4.9s;animation-delay:1.7s}
+.can:nth-child(3) .can-fl{--sway:2deg;animation-duration:4.6s;animation-delay:2.2s}
+.can img{display:block;height:var(--h);width:auto;filter:drop-shadow(0 24px 22px rgba(3,30,33,.32))}
+/* ингредиенты: вылетают из-за банки, пока их напиток стоит спереди */
+.fx{position:absolute;inset:0;pointer-events:none;transition:transform .6s cubic-bezier(.2,.7,.3,1)}
+.fx.back{z-index:1;transform:translate(calc(var(--mx,0)*-14px),calc(var(--my,0)*-9px))}
+.fx.front{z-index:3;transform:translate(calc(var(--mx,0)*34px),calc(var(--my,0)*20px))}
+.fx span{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);opacity:0;transform:translate(calc(var(--dx)*var(--u)),calc(var(--dy)*var(--u))) rotate(-160deg) scale(.1);transition:transform .55s cubic-bezier(.6,0,.9,.5),opacity .4s .1s}
+.fx .on span{opacity:1;transform:none;transition:transform 1s cubic-bezier(.15,1.35,.4,1) var(--d),opacity .25s var(--d)}
+.fx svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(var(--a))}
+.fx .on svg{animation:drift var(--t) calc(var(--d) + 1s) ease-in-out infinite}
+.drops{position:absolute;left:50%;top:52%;z-index:1;pointer-events:none}
+.drops i{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;opacity:0;background:var(--c,var(--accent))}
 .shine{position:absolute;inset:3% 1% 1%;border-radius:9%/4%;overflow:hidden;pointer-events:none}
-.shine i{position:absolute;top:-10%;bottom:-10%;left:0;width:55%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transform:translateX(-190%) skewX(-16deg);animation:shine 6s 1.6s ease-in-out infinite}
-.can.l .shine i{animation-delay:1.3s}
-.can.r .shine i{animation-delay:1.9s}
+.shine i{position:absolute;top:-10%;bottom:-10%;left:0;width:55%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transform:translateX(-190%) skewX(-16deg)}
 @keyframes gemIn{from{transform:scale(.4) rotate(-25deg);opacity:0}}
 @keyframes gem{25%{transform:rotate(4deg) scale(1.03)}75%{transform:rotate(-4deg) scale(1.03)}}
-@keyframes glow{50%{transform:scale(1.16);opacity:.95}}
+@keyframes glow{0%,100%{opacity:.6}50%{transform:scale(1.14);opacity:1}}
 @keyframes ring{0%{transform:scale(.3);opacity:0}15%{opacity:.75}100%{transform:scale(1.15);opacity:0}}
 @keyframes canUp{from{transform:translateY(46%) scale(.86);opacity:0}}
 @keyframes canFan{from{transform:translateX(var(--from)) rotate(var(--spin)) scale(.86);opacity:0}}
-@keyframes float{50%{transform:translateY(-20px) rotate(var(--sway,0deg))}}
-@keyframes shine{0%{transform:translateX(-190%) skewX(-16deg)}22%,100%{transform:translateX(300%) skewX(-16deg)}}
+@keyframes float{50%{transform:translateY(-18px) rotate(var(--sway,0deg))}}
+@keyframes drift{50%{transform:translateY(-16px) rotate(calc(var(--a) + 24deg))}}
 .bubbles{--rise:-580px;position:absolute;inset:0;pointer-events:none}
 .bubbles span{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 12%,color-mix(in srgb,var(--accent) 22%,transparent) 34%,color-mix(in srgb,var(--accent) 62%,transparent) 100%);opacity:0;animation:rise linear infinite}
 .bubbles span:nth-child(3n){z-index:3}
@@ -223,10 +233,10 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
 .strip .wrap>div:first-child{border-left:0;padding-left:0}
 .strip b{font:800 clamp(34px,3.4vw,46px)/.9 var(--display);font-style:italic;font-variant-numeric:tabular-nums;white-space:nowrap}
 .strip span{font-size:14px;color:var(--muted);line-height:1.3}
-@media (min-width:901px) and (max-width:1270px){.can img{height:37vw}.can.side img{height:32.3vw}}
+@media (min-width:901px) and (max-width:1270px){.stage{--h:37vw;--u:.42vw}}
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
-  .stage{min-height:340px}
+  .stage{min-height:340px;--u:3.3px}
   .bubbles{--rise:-370px}
   .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip .wrap>div{border-left:0;border-top:1px solid var(--line);padding:16px 12px 16px 0}
@@ -234,6 +244,7 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
   .strip .wrap>div:nth-child(-n+2){border-top:0}
   .strip .wrap>div:last-child{grid-column:1/-1;padding-left:0;border-left:0}
 }
+@media (max-width:340px){.strip b{font-size:28px}}
 
 /* what we bottle */
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -561,11 +572,14 @@ html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html
       </div>
     </div>
     <div class="stage">
-      <div class="glow"></div>
+      <div class="glow on" style="--g:rgba(255,205,40,.5)"><i></i></div><div class="glow" style="--g:rgba(232,30,70,.42)"><i></i></div><div class="glow" style="--g:rgba(120,205,50,.5)"><i></i></div>
       <div class="gem-w"><div class="gem-f"><div class="gem"></div></div></div>
       <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="bubbles" id="bubbles"></div>
-      <div class="hero-cans" id="heroCans"><span class="can side l"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/anarfresh-045.webp" alt="Anarfresh, гранат, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span><span class="can main"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/mustang-classic.webp" alt="Mustang Energy Classic, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span><span class="can side r"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/moxito-lime.webp" alt="Moxito Lime &amp; Mint, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span></div>
+      <div class="fx back" aria-hidden="true"></div>
+      <div class="drops" aria-hidden="true"></div>
+      <div class="hero-cans" id="heroCans"><span class="can" data-pos="l" data-k="1"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/anarfresh-045.webp" alt="Anarfresh, гранат, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span><span class="can" data-pos="c" data-k="0"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/mustang-classic.webp" alt="Mustang Energy Classic, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span><span class="can" data-pos="r" data-k="2"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/moxito-lime.webp" alt="Moxito Lime &amp; Mint, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span></div>
+      <div class="fx front" aria-hidden="true"></div>
     </div>
   </div>
   <div class="strip">
@@ -921,7 +935,7 @@ html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html
 </main>
 
 <!-- знаки Telegram и Instagram: набор Simple Icons (CC0) -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></symbol><symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff27a"></stop><stop offset=".5" stop-color="#ffd21f"></stop><stop offset="1" stop-color="#ff9d00"></stop></linearGradient><linearGradient id="gM" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8fdc5a"></stop><stop offset="1" stop-color="#1f8a3a"></stop></linearGradient><radialGradient id="gS" cx=".38" cy=".3" r=".8"><stop stop-color="#ff7d8c"></stop><stop offset=".45" stop-color="#dc1f3f"></stop><stop offset="1" stop-color="#8c0a26"></stop></radialGradient></defs><symbol id="x-bolt" viewBox="0 0 64 64"><path d="M38 2 11 36h16l-6 26 32-38H35z" fill="url(#gB)" stroke="#e08a00" stroke-width="2" stroke-linejoin="round"></path><path d="M35 9 18 31" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"></path></symbol><symbol id="x-ice" viewBox="0 0 64 64"><g stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M32 5 58 18 32 31 6 18z" fill="#e9fbff" fill-opacity=".92"></path><path d="M6 18 32 31v28L6 45z" fill="#a9e2f0" fill-opacity=".85"></path><path d="M58 18 32 31v28l26-14z" fill="#6cc3da" fill-opacity=".82"></path></g><path d="M13 27v11M44 33l7-4" stroke="#fff" stroke-width="3.5" stroke-linecap="round" opacity=".85"></path></symbol><symbol id="x-lime" viewBox="0 0 64 64"><circle cx="32" cy="32" r="31" fill="#4f9e17"></circle><circle cx="32" cy="32" r="28" fill="#eef9cf"></circle><g fill="#a5d940" stroke="#c9ec7c" stroke-width="1.5" stroke-linejoin="round"><path d="M32 32 L55.9 33.7 A24 24 0 0 1 50.1 47.7Z"></path><path d="M32 32 L47.7 50.1 A24 24 0 0 1 33.7 55.9Z"></path><path d="M32 32 L30.3 55.9 A24 24 0 0 1 16.3 50.1Z"></path><path d="M32 32 L13.9 47.7 A24 24 0 0 1 8.1 33.7Z"></path><path d="M32 32 L8.1 30.3 A24 24 0 0 1 13.9 16.3Z"></path><path d="M32 32 L16.3 13.9 A24 24 0 0 1 30.3 8.1Z"></path><path d="M32 32 L33.7 8.1 A24 24 0 0 1 47.7 13.9Z"></path><path d="M32 32 L50.1 16.3 A24 24 0 0 1 55.9 30.3Z"></path></g><circle cx="32" cy="32" r="3" fill="#eef9cf"></circle><path d="M12 22a24 24 0 0 1 12-11" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"></path></symbol><symbol id="x-mint" viewBox="0 0 64 64"><path d="M6 58C2 30 20 6 60 4c0 36-20 58-54 54z" fill="url(#gM)"></path><path d="M8 56 50 14M20 44l2-17M20 44l17-1M32 32l2-14M32 32l14-1" stroke="#d5f5b8" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".8"></path></symbol><symbol id="x-seed" viewBox="0 0 64 64"><path d="M32 3c12 14 22 24 22 38a22 20 0 0 1-44 0C10 27 20 17 32 3z" fill="url(#gS)"></path><path d="M20 38c0-8 4-13 8-18" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".65"></path></symbol><symbol id="x-pom" viewBox="0 0 64 64"><path d="M25 5 28 0l4 3 4-3 3 5z" fill="#a3122f"></path><circle cx="32" cy="33" r="29" fill="#b9163a"></circle><circle cx="32" cy="33" r="25" fill="#fbe3d3"></circle><g fill="url(#gS)" transform="translate(0 1)"><ellipse cx="49.0" cy="32.0" rx="6.6" ry="4.6" transform="rotate(0 49.0 32.0)"></ellipse><ellipse cx="44.0" cy="44.0" rx="6.6" ry="4.6" transform="rotate(45 44.0 44.0)"></ellipse><ellipse cx="32.0" cy="49.0" rx="6.6" ry="4.6" transform="rotate(90 32.0 49.0)"></ellipse><ellipse cx="20.0" cy="44.0" rx="6.6" ry="4.6" transform="rotate(135 20.0 44.0)"></ellipse><ellipse cx="15.0" cy="32.0" rx="6.6" ry="4.6" transform="rotate(180 15.0 32.0)"></ellipse><ellipse cx="20.0" cy="20.0" rx="6.6" ry="4.6" transform="rotate(225 20.0 20.0)"></ellipse><ellipse cx="32.0" cy="15.0" rx="6.6" ry="4.6" transform="rotate(270 32.0 15.0)"></ellipse><ellipse cx="44.0" cy="20.0" rx="6.6" ry="4.6" transform="rotate(315 44.0 20.0)"></ellipse><ellipse cx="38.6" cy="34.4" rx="4.6" ry="3.6" transform="rotate(20 38.6 34.4)"></ellipse><ellipse cx="29.6" cy="38.6" rx="4.6" ry="3.6" transform="rotate(110 29.6 38.6)"></ellipse><ellipse cx="25.4" cy="29.6" rx="4.6" ry="3.6" transform="rotate(200 25.4 29.6)"></ellipse><ellipse cx="34.4" cy="25.4" rx="4.6" ry="3.6" transform="rotate(290 34.4 25.4)"></ellipse></g></symbol><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></symbol><symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></symbol></svg>
 <footer>
   <div class="wrap">
     <a class="logo" href="#top" aria-label="AQUADIAMOND"><img src="./img/brand/emblem-96.webp" width="36" height="36" alt="" loading="lazy"><span>AQUADIAMOND</span></a>
@@ -1581,12 +1595,38 @@ telEl.addEventListener("blur", () => { if (touched || phoneDigits().length) chec
 /* ---------- menu, bubbles, boot ---------- */
 $("#burger").addEventListener("click", () => { const o = $("#nav").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); });
 $$("#nav a").forEach(a => a.addEventListener("click", () => { $("#nav").classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); }));
-$("#bubbles").innerHTML = Array.from({ length: innerWidth < 700 ? 10 : 18 }, (_, i) => { const s = 10 + (i * 11) % 24; return `<span style="left:${4 + (i * 37) % 92}%;width:${s}px;height:${s}px;animation-duration:${4.5 + (i * 3) % 5}s;animation-delay:-${(i * 1.7) % 9}s"></span>`; }).join("");
-/* hero motion: paused when scrolled away; cans follow the mouse a little (desktop only) */
+$("#bubbles").innerHTML = Array.from({ length: innerWidth < 700 ? 8 : 12 }, (_, i) => { const s = 10 + (i * 11) % 24; return `<span style="left:${4 + (i * 37) % 92}%;width:${s}px;height:${s}px;animation-duration:${4.5 + (i * 3) % 5}s;animation-delay:-${(i * 1.7) % 9}s"></span>`; }).join("");
+/* hero motion: every few seconds the next can comes to the front with its own colour and ingredients.
+   Only transform/opacity change; everything stops off-screen, in a hidden tab and with "reduce motion" on. */
 {
-  const hero = $(".hero"), stage = $(".stage");
-  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => hero.classList.toggle("rest", !e.isIntersecting), { threshold: .12 }).observe(stage);
-  if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
+  const hero = $(".hero"), stage = $(".stage"), cans = $$(".can"), glows = $$(".glow"), small = innerWidth < 700;
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const KIT = [["bolt", "bolt", "ice"], ["pom", "seed", "seed"], ["lime", "mint", "ice"]], TINT = ["#ffc61a", "#dc1f3f", "#7cc433"];
+  /* x %, y %, size, angle */
+  const BACK = [[3, 28, 84, -18], [20, 4, 58, 20], [52, -3, 50, -10], [80, 5, 80, 16], [97, 38, 60, -24]], FRONT = [[6, 66, 66, 14], [94, 70, 88, -12], [30, 90, 48, 24], [72, 93, 42, -20]];
+  const put = (box, pts, shift) => { box.innerHTML = KIT.map(kit => "<div>" + pts.map(([x, y, z, a], i) => `<span style="--x:${x}%;--y:${y}%;--s:${Math.round(z * (small ? .62 : 1))}px;--dx:${50 - x};--dy:${52 - y};--a:${a}deg;--d:${(.12 + i * .06).toFixed(2)}s;--t:${(3.6 + (i * 1.3) % 2.4).toFixed(1)}s"><svg><use href="#x-${kit[(i + shift) % 3]}"/></svg></span>`).join("") + "</div>").join(""); return [...box.children]; };
+  const sets = [put($(".fx.back"), BACK, 0), put($(".fx.front"), FRONT, 0)];
+  const drops = $(".drops"); drops.innerHTML = "<i></i>".repeat(small ? 10 : 16);
+  let front = 0;
+  const paint = () => { glows.forEach((g, k) => g.classList.toggle("on", k === front)); sets.forEach(b => b.forEach((d, k) => d.classList.toggle("on", k === front))); };
+  const splash = () => {
+    if (calm || !drops.animate) return;
+    drops.style.setProperty("--c", TINT[front]);
+    const n = drops.children.length, R = stage.clientWidth * .52;
+    [...drops.children].forEach((d, i) => { const a = i / n * 6.283 + .2, r = R * (.72 + (i * 7 % 5) * .09), x = Math.cos(a) * r, y = Math.sin(a) * r * .85, z = .6 + (i * 5 % 4) * .3;
+      d.animate([{ transform: "translate(0,0) scale(.3)", opacity: 0 }, { transform: `translate(${x * .6}px,${y * .6 - 24}px) scale(${z})`, opacity: 1, offset: .4 }, { transform: `translate(${x}px,${y + 46}px) scale(.2)`, opacity: 0 }], { duration: 1050, delay: 180, easing: "cubic-bezier(.2,.7,.4,1)" }); });
+    const sh = $(`.can[data-k="${front}"] .shine i`);
+    sh.animate([{ transform: "translateX(-190%) skewX(-16deg)" }, { transform: "translateX(300%) skewX(-16deg)" }], { duration: 1100, delay: 650, easing: "ease-in-out" });
+  };
+  const turn = left => { const to = left ? { c: "l", l: "r", r: "c" } : { c: "r", r: "l", l: "c" };
+    cans.forEach(c => { c.dataset.pos = to[c.dataset.pos]; if (c.dataset.pos === "c") front = +c.dataset.k; }); paint(); splash(); };
+  let seen = false, timer = 0, first = true;
+  const plan = () => { clearTimeout(timer); if (seen && !document.hidden && !calm) timer = setTimeout(() => { turn(false); plan(); }, first ? 4600 : 3800); };
+  const show = v => { seen = v; hero.classList.toggle("rest", !v); if (v && first) setTimeout(() => { paint(); splash(); first = false; }, calm ? 0 : 750); plan(); };
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => show(e.isIntersecting), { threshold: .12 }).observe(stage); else show(true);
+  document.addEventListener("visibilitychange", plan);
+  cans.forEach(c => c.addEventListener("click", () => { if (c.dataset.pos !== "c") { turn(c.dataset.pos === "r"); plan(); } }));
+  if (!calm && matchMedia("(hover:hover) and (pointer:fine)").matches) {
     let q = 0, x = 0, y = 0;
     hero.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; if (!q) q = requestAnimationFrame(() => { q = 0; stage.style.setProperty("--mx", (x / innerWidth * 2 - 1).toFixed(2)); stage.style.setProperty("--my", (y / innerHeight * 2 - 1).toFixed(2)); }); }, { passive: true });
     hero.addEventListener("pointerleave", () => { stage.style.setProperty("--mx", 0); stage.style.setProperty("--my", 0); });
