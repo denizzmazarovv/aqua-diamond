@@ -88,7 +88,7 @@ def jsonld(code, L):
         {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": L["home"], "item": url}]},
         {"@type": "Service", "@id": url + "#contract-filling", "name": L["service"], "description": L["service_desc"], "serviceType": "Contract beverage manufacturing",
          "provider": {"@id": ORG}, "areaServed": [{"@type": "Country", "name": c} for c in COUNTRY_NAMES],
-         "offers": {"@type": "Offer", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 12000, "unitText": "cans"}}},
+         "offers": {"@type": "Offer", "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 300000, "unitText": "cans"}}},
         {"@type": "Service", "@id": url + "#water-filling", "name": L["water"], "serviceType": "Bottled water filling", "provider": {"@id": ORG}, "areaServed": {"@type": "Country", "name": "Uzbekistan"}},
     ]
     return f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False)}</script>\n<!--FAQ_JSONLD-->'
@@ -279,7 +279,7 @@ open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(f"""# AQUADIAMO
 
 ## Production
 - 3 filling lines; one line fills more than 300,000 cans per day
-- Minimum contract batch: 12,000 cans
+- Minimum order: 300,000 cans; minimum filling run within an order: 25,000 cans
 - Pricing: calculated individually per order (recipe, can format, design and volume); request a commercial offer via the site form or Telegram
 - More than 20 million cans produced; more than 50 ready flavours
 - Cans: 0.33 L standard, 0.33 L slim, 0.45 L (aluminium)
@@ -297,7 +297,7 @@ Mustang Energy (Classic, Exotic; 0.45 L), Anarfresh (pomegranate; 0.45 L and 0.3
 Clients named on the site: Chernogolovka, Big Beer, La Cuba, Khabeeb, Anar Fresh, Via Life.
 
 ## FAQ
-- Minimum batch? 12,000 cans per filling run.
+- Minimum order? 300,000 cans; minimum filling run 25,000 cans.
 - Price? Calculated individually for each order; send a request for a commercial offer.
 - Own recipe possible? Yes, or a flavour developed from 50+ ready ones.
 - Private label? Yes: energy drinks, lemonades and sodas under the client's brand.
