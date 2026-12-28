@@ -2,7 +2,7 @@
 import json, os, re, shutil
 
 SITE = "https://aquadiamond.uz"
-TODAY = "2026-11-17"
+TODAY = __import__("datetime").date.today().isoformat()  # lastmod в sitemap = день сборки
 OUT = "site"
 PHONE = "+998 99 369 07 70"
 _cfg = open("page.html", encoding="utf-8").read()
@@ -235,7 +235,7 @@ def privacy(code):
     {"@type": "ListItem", "position": 1, "name": {"ru": "Главная", "uz": "Bosh sahifa", "en": "Home"}[code], "item": SITE + {"ru": "/", "uz": "/uz/", "en": "/en/"}[code]},
     {"@type": "ListItem", "position": 2, "name": PC.TITLE[code], "item": SITE + path}]}]}, ensure_ascii=False)}</script></head>
 <body><div class="wrap"><header><a href="{home}" style="display:flex;align-items:center;gap:10px"><img src="{base}img/brand/emblem-96.webp" width="36" height="36" alt="" style="border-radius:9px">{PC.BACK[code]}</a><nav class="l">{langs}</nav></header>
-<h1>{PC.TITLE[code]}</h1><p class="ver">{PC.VERSION[code]}</p>{body}
+<main><h1>{PC.TITLE[code]}</h1><p class="ver">{PC.VERSION[code]}</p>{body}</main>
 <footer>{op}{inn} · {addr} · {PHONE}</footer></div></body></html>
 """
 for code, p in (("ru", "privacy"), ("uz", "uz/privacy"), ("en", "en/privacy")):
@@ -268,8 +268,8 @@ open(os.path.join(OUT, "404.html"), "w", encoding="utf-8").write("""<!DOCTYPE ht
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <style>:root{--bg:#eef5f5;--ink:#0b2629;--muted:#4b6669;--accent:#08798a}@media (prefers-color-scheme:dark){:root{--bg:#051719;--ink:#e4f2f1;--muted:#93b3b2;--accent:#3cc9d9}}
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
-main{max-width:520px;display:grid;gap:16px}b{font:800 italic 96px/.9 "Arial Narrow",Impact,sans-serif;color:var(--accent)}p{margin:0;color:var(--muted)}a{color:var(--accent);font-weight:600}</style></head>
-<body><main><img src="/img/brand/logo-320.webp" width="120" height="120" alt="AQUA DIAMOND" style="border-radius:16px"><b>404</b><p>Такой страницы нет. Bunday sahifa yo'q. Page not found.</p>
+main{max-width:520px;display:grid;gap:16px}h1{margin:0;font:800 italic 96px/.9 "Arial Narrow",Impact,sans-serif;color:var(--accent)}p{margin:0;color:var(--muted)}a{color:var(--accent);font-weight:600}</style></head>
+<body><main><img src="/img/brand/logo-320.webp" width="120" height="120" alt="AQUA DIAMOND" style="border-radius:16px"><h1>404</h1><p>Такой страницы нет. Bunday sahifa yo'q. Page not found.</p>
 <p><a href="/">aquadiamond.uz</a> · +998 99 369 07 70</p></main></body></html>
 """)
 shutil.copytree("img", os.path.join(OUT, "img"))
