@@ -140,10 +140,28 @@ def head(code, L):
 """
 
 
+# Главная «/»: телефон или браузер на узбекском сразу открывает /uz/. Если человек сам выбрал язык
+# кнопкой, действует его выбор. Переходы внутри сайта не перенаправляются.
+LANG_REDIRECT = """<script>
+(function () {
+  try {
+    if (location.pathname !== "/" || document.referrer.indexOf(location.origin + "/") === 0) return;
+    localStorage.setItem("aqd-t", "1"); localStorage.removeItem("aqd-t");
+    var pick = localStorage.getItem("aqd-lang-pick"), dev = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    var to = pick || (/^uz\\b/i.test(dev) ? "uz" : "ru");
+    if (to === "uz" || to === "en") location.replace("/" + to + "/" + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
+"""
+
+
 def page(code, L):
     base = "./" if L["path"] == "/" else "../"
     h = (head(code, L).replace('href="/favicon', f'href="{base}favicon').replace('href="/apple-touch-icon', f'href="{base}apple-touch-icon')
          .replace('href="/site.webmanifest', f'href="{base}site.webmanifest').replace('href="/img/', f'href="{base}img/').replace('src="/analytics.js"', f'src="{base}analytics.js"'))
+    if code == "ru":
+        h = h.replace('<meta charset="utf-8">\n', '<meta charset="utf-8">\n' + LANG_REDIRECT, 1)
     bod = body.replace('src="img/', f'src="{base}img/').replace('srcset="img/', f'srcset="{base}img/').replace(', img/brand/', f', {base}img/brand/')
     for c, p in (("ru", ""), ("uz", "uz/"), ("en", "en/")):
         bod = bod.replace(f'href="{p or "./"}" hreflang="{c}"', f'href="{base}{p}" hreflang="{c}"')

@@ -1,8 +1,19 @@
 <!DOCTYPE html>
 <html lang="ru" data-lang="ru" data-base="./"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-LMxi/cLm6+hieUg+2t/QeqZoOvUYdnH2NVA+netYcjc=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-3655tTvocotZDcI1W3RF50ACEfQNx+jsnjmzoseru1c=' 'sha256-kBLECfQVhmvQnerffM4YzCQBwU6I578iePUu7FuFr98=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
+<script>
+(function () {
+  try {
+    if (location.pathname !== "/" || document.referrer.indexOf(location.origin + "/") === 0) return;
+    localStorage.setItem("aqd-t", "1"); localStorage.removeItem("aqd-t");
+    var pick = localStorage.getItem("aqd-lang-pick"), dev = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+    var to = pick || (/^uz\b/i.test(dev) ? "uz" : "ru");
+    if (to === "uz" || to === "en") location.replace("/" + to + "/" + location.search + location.hash);
+  } catch (e) {}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AQUADIAMOND — Производство напитков в Узбекистане</title>
 <meta name="description" content="AQUADIAMOND — производитель безалкогольных напитков в Узбекистане. Контрактный розлив энергетиков, лимонадов и газированных напитков. Производство Private Label, разработка рецептур и упаковки.">
@@ -439,6 +450,12 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
 .contacts .btn-tg{background:var(--on-accent);color:var(--accent)}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:2px solid currentColor;margin-bottom:28px}
 .cgrid div{padding:22px 20px 4px 0;display:grid;gap:6px;align-content:start;min-width:0}
+.bi{width:18px;height:18px;flex:none;fill:currentColor}
+.btn .bi{width:18px;height:18px}
+.btn .bi-tg{color:#26a5e4}
+.btn .bi-ig{color:#e4405f}
+.btn .bi-logo{width:26px;height:26px;border-radius:7px;flex:none;margin-left:-4px}
+.cgrid small:has(.bi){display:flex;align-items:center;gap:7px;margin-block:-3px}
 .cgrid small{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.8}
 .cgrid b{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
 .cgrid a{font-size:15px;font-weight:600}
@@ -697,7 +714,7 @@ footer .about-co{flex-basis:100%;order:3;max-width:90ch;font-size:13.5px;line-he
         <pre id="sum"></pre>
         <div class="cta">
           <button class="btn btn-main" type="button" id="copy" data-i18n="f.copy">Скопировать заявку</button>
-          <a class="btn btn-tg" data-tg="" data-tg-sum="" href="#contacts" target="_blank" rel="noopener"><span data-i18n="f.tg">Открыть Telegram</span></a>
+          <a class="btn btn-tg" data-tg="" data-tg-sum="" href="#contacts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.8-1.5ZM9.6 14.2l8.9-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z" fill="currentColor"></path></svg><span data-i18n="f.tg">Открыть Telegram</span></a>
         </div>
         <small data-i18n="f.hint">Не получилось отправить заявку автоматически. Нажмите «Открыть Telegram»: текст заявки уже будет набран в чате.</small>
       </div>
@@ -773,9 +790,9 @@ footer .about-co{flex-basis:100%;order:3;max-width:90ch;font-size:13.5px;line-he
             <div><i style="background:#e11d48"></i><span>Lime &amp; Strawberry</span><small>0,45 L</small></div>
           </div>
           <div class="cta">
-            <a class="btn btn-ghost" href="https://uzum.uz/ru/search?query=moxito" target="_blank" rel="noopener">Uzum Market</a>
-            <a class="btn btn-ghost" href="https://bigmart.uz/ru/products/moxito-c-330-12-pg-1081951" target="_blank" rel="noopener">Bigmart</a>
-            <a class="btn btn-ghost" href="https://www.instagram.com/moxito_uzz/" target="_blank" rel="noopener">@moxito_uzz</a>
+            <a class="btn btn-ghost" href="https://uzum.uz/ru/search?query=moxito" target="_blank" rel="noopener"><img class="bi-logo" src="./img/brand/uzum-market.webp" width="26" height="26" alt="" loading="lazy" decoding="async">Uzum Market</a>
+            <a class="btn btn-ghost" href="https://bigmart.uz/ru/products/moxito-c-330-12-pg-1081951" target="_blank" rel="noopener"><img class="bi-logo" src="./img/brand/bigmart.webp" width="26" height="26" alt="" loading="lazy" decoding="async">Bigmart</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/moxito_uzz/" target="_blank" rel="noopener"><svg class="bi bi-ig" aria-hidden="true"><use href="#i-ig"></use></svg>@moxito_uzz</a>
           </div>
         </div>
       </article>
@@ -787,11 +804,11 @@ footer .about-co{flex-basis:100%;order:3;max-width:90ch;font-size:13.5px;line-he
           <div class="flist">
             <div><i style="background:#1d3f8f"></i><span data-i18n="zz.5">Бутыль</span><small>5 L</small></div>
             <div><i style="background:#1d3f8f"></i><span data-i18n="zz.5">Бутыль</span><small>10 L</small></div>
-            <div><i style="background:#229ed9"></i><span data-i18n="zz.del">Доставка</span><small>+998 99 329 07 70</small></div>
+            <div><i style="background:#229ed9"></i><span data-i18n="zz.del">Доставка</span><small>+998 99 369 07 70</small></div>
           </div>
           <div class="cta">
-            <a class="btn btn-ghost" href="https://www.instagram.com/zamzam.aquadiamond/" target="_blank" rel="noopener">@zamzam.aquadiamond</a>
-            <a class="btn btn-ghost" href="https://t.me/zamzam_aquadiamond" target="_blank" rel="noopener">Telegram</a>
+            <a class="btn btn-ghost" href="https://www.instagram.com/zamzam.aquadiamond/" target="_blank" rel="noopener"><svg class="bi bi-ig" aria-hidden="true"><use href="#i-ig"></use></svg>@zamzam.aquadiamond</a>
+            <a class="btn btn-ghost" href="https://t.me/zamzam_aquadiamond" target="_blank" rel="noopener"><svg class="bi bi-tg" aria-hidden="true"><use href="#i-tg"></use></svg>Telegram</a>
           </div>
         </div>
       </article>
@@ -843,18 +860,20 @@ footer .about-co{flex-basis:100%;order:3;max-width:90ch;font-size:13.5px;line-he
     <div class="cgrid">
       <div><small data-i18n="ct.addr">Адрес</small><b id="c-addr" data-i18n="ct.addr.v">г. Ташкент, Узбекистан</b><a id="c-map" hidden="" target="_blank" rel="noopener" data-i18n="ct.map">Открыть на карте →</a></div>
       <div id="c-phone-box" hidden=""><small data-i18n="ct.phone">Отдел продаж</small><b id="c-phone"></b></div>
-      <div id="c-tg-box" hidden=""><small>Telegram</small><b id="c-tg"></b></div>
+      <div id="c-tg-box" hidden=""><small><svg class="bi bi-tg" aria-hidden="true"><use href="#i-tg"></use></svg>Telegram</small><b id="c-tg"></b></div>
       <div id="c-hours-box" hidden=""><small data-i18n="ct.hours">Часы работы</small><b id="c-hours"></b></div>
-      <div><small>Instagram</small><b>@moxito_uzz</b><a href="https://www.instagram.com/moxito_uzz/" target="_blank" rel="noopener" data-i18n="ct.follow">Открыть профиль →</a></div>
+      <div><small><svg class="bi bi-ig" aria-hidden="true"><use href="#i-ig"></use></svg>Instagram</small><b>@moxito_uzz</b><a href="https://www.instagram.com/moxito_uzz/" target="_blank" rel="noopener" data-i18n="ct.follow">Открыть профиль →</a></div>
     </div>
     <div class="cta">
-      <a class="btn btn-tg" data-tg="" href="#contacts" target="_blank" rel="noopener"><span data-i18n="cta.tg">Написать в Telegram</span></a>
+      <a class="btn btn-tg" data-tg="" href="#contacts" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.6 2.9 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.8 5.6c.2.6.4.8.8.8.4 0 .6-.2.9-.5l2.4-2.3 4.9 3.6c.9.5 1.5.2 1.8-.8l3.2-15.2c.3-1.3-.5-1.9-1.8-1.5ZM9.6 14.2l8.9-5.6c.4-.3.8-.1.5.2l-7.4 6.7-.3 3.2z" fill="currentColor"></path></svg><span data-i18n="cta.tg">Написать в Telegram</span></a>
       <a class="btn btn-ghost" href="#calc" data-i18n="cta.calc">Рассчитать партию</a>
     </div>
   </div>
 </section>
 </main>
 
+<!-- знаки Telegram и Instagram: набор Simple Icons (CC0) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></symbol><symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"></path></symbol></svg>
 <footer>
   <div class="wrap">
     <img class="flogo" src="./img/brand/logo-320.webp" width="132" height="132" alt="AQUA DIAMOND" loading="lazy">
@@ -1517,6 +1536,8 @@ telEl.addEventListener("blur", () => { if (touched || phoneDigits().length) chec
 $("#burger").addEventListener("click", () => { const o = $("#nav").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); });
 $$("#nav a").forEach(a => a.addEventListener("click", () => { $("#nav").classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); }));
 $("#bubbles").innerHTML = Array.from({ length: 14 }, (_, i) => { const s = 8 + (i * 7) % 18; return `<span style="left:${6 + (i * 37) % 88}%;width:${s}px;height:${s}px;animation-duration:${6 + (i * 3) % 7}s;animation-delay:-${(i * 1.7) % 9}s"></span>`; }).join("");
+/* явный выбор языка: важнее языка телефона (см. LANG_REDIRECT в build_seo.py) */
+$$(".langs button,[data-ll]").forEach(b => b.addEventListener("click", () => { try { localStorage.setItem("aqd-lang-pick", b.dataset.lang || b.dataset.ll); } catch (e) {} }, true));
 const forced = document.documentElement.dataset.lang;
 let start = T[forced] ? forced : "ru";
 if (!T[forced]) try { const s = localStorage.getItem("aqd-lang"); if (s && T[s]) start = s; } catch (e) {}
