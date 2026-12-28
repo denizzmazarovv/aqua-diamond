@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" data-lang="ru" data-base="./"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SoSg2B+sYdWK4ITS/5OMeskllxqjGiZDz9AT8FwtOoY=' 'sha256-kBLECfQVhmvQnerffM4YzCQBwU6I578iePUu7FuFr98=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-CegT5RY4aNBHqnbBDgfBoo92r2ZRJhfaG9sTUM2rajE=' 'sha256-kBLECfQVhmvQnerffM4YzCQBwU6I578iePUu7FuFr98=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 (function () {
@@ -177,27 +177,57 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
 @media (max-width:520px){.price{width:100%;flex-wrap:nowrap}.price div{flex:1 1 0;padding:12px 14px}.price b{font-size:30px}.price div:nth-child(3){display:none}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .stage{position:relative;min-height:520px;display:grid;place-items:end center;min-width:0}
-.stage .gem{position:absolute;inset:6% 6% 4%;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 26%,var(--ice)),color-mix(in srgb,var(--accent) 6%,var(--ice)));clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%)}
+/* первый экран: двигаются только transform и opacity (это считает видеокарта), вне экрана всё на паузе */
+.stage .gem-w{position:absolute;inset:6% 6% 4%;animation:gemIn .9s cubic-bezier(.2,1.2,.35,1) both}
+.gem-f{width:100%;height:100%;transform-origin:50% 60%;will-change:transform;animation:gem 11s 1s ease-in-out infinite}
+.stage .gem{width:100%;height:100%;background:linear-gradient(160deg,color-mix(in srgb,var(--accent) 26%,var(--ice)),color-mix(in srgb,var(--accent) 6%,var(--ice)));clip-path:polygon(50% 0,100% 30%,82% 100%,18% 100%,0 30%)}
+.stage .glow{position:absolute;inset:-6% -8%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 48%,transparent),transparent);opacity:.45;animation:glow 5s ease-in-out infinite}
+.rings{position:absolute;left:0;right:0;bottom:-3%;height:15%;pointer-events:none}
+.rings i{position:absolute;inset:0;border-radius:50%;border:3px solid var(--accent);opacity:0;animation:ring 4.5s ease-out infinite}
+.rings i:nth-child(2){animation-delay:1.5s}
+.rings i:nth-child(3){animation-delay:3s}
 .hero-cans{position:relative;display:flex;align-items:flex-end;justify-content:center;width:100%;padding-bottom:14px}
-.hero-cans img{display:block;height:min(470px,56vw);width:auto;filter:drop-shadow(0 24px 22px rgba(3,30,33,.32));flex:none}
-.hero-cans .side{height:min(410px,49vw);position:relative;z-index:1}
-.hero-cans .l{transform:rotate(-7deg) translate(18%,2%)}
-.hero-cans .r{transform:rotate(7deg) translate(-18%,2%)}
-.hero-cans .main{position:relative;z-index:2;animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-10px)}}
-.bubbles{position:absolute;inset:0;pointer-events:none}
-.bubbles span{position:absolute;bottom:-20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 55%,var(--surface));opacity:.5;animation:rise linear infinite}
-@keyframes rise{to{transform:translateY(-600px);opacity:0}}
+.can{position:relative;z-index:1;flex:none;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.can.main{z-index:2;transform:translate(calc(var(--mx,0)*16px),calc(var(--my,0)*9px))}
+.can.l{transform:translate(calc(var(--mx,0)*-10px),calc(var(--my,0)*-6px)) rotate(-7deg) translate(18%,2%)}
+.can.r{transform:translate(calc(var(--mx,0)*-10px),calc(var(--my,0)*-6px)) rotate(7deg) translate(-18%,2%)}
+.can-in,.can-fl{display:block}
+.can-in{animation:canUp 1s .1s cubic-bezier(.2,1.25,.35,1) both}
+.can.l .can-in{--from:62%;--spin:16deg;animation-name:canFan;animation-delay:.45s}
+.can.r .can-in{--from:-62%;--spin:-16deg;animation-name:canFan;animation-delay:.55s}
+.can-fl{position:relative;transform-origin:50% 100%;will-change:transform;animation:float 4.6s 1.2s ease-in-out infinite}
+.can.l .can-fl{--sway:-2.2deg;animation-duration:5.4s;animation-delay:1.7s}
+.can.r .can-fl{--sway:2.2deg;animation-duration:5s;animation-delay:2.2s}
+.can img{display:block;height:min(470px,56vw);width:auto;filter:drop-shadow(0 24px 22px rgba(3,30,33,.32))}
+.can.side img{height:min(410px,49vw)}
+.shine{position:absolute;inset:3% 1% 1%;border-radius:9%/4%;overflow:hidden;pointer-events:none}
+.shine i{position:absolute;top:-10%;bottom:-10%;left:0;width:55%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.62),transparent);transform:translateX(-190%) skewX(-16deg);animation:shine 6s 1.6s ease-in-out infinite}
+.can.l .shine i{animation-delay:1.3s}
+.can.r .shine i{animation-delay:1.9s}
+@keyframes gemIn{from{transform:scale(.4) rotate(-25deg);opacity:0}}
+@keyframes gem{25%{transform:rotate(4deg) scale(1.03)}75%{transform:rotate(-4deg) scale(1.03)}}
+@keyframes glow{50%{transform:scale(1.16);opacity:.95}}
+@keyframes ring{0%{transform:scale(.3);opacity:0}15%{opacity:.75}100%{transform:scale(1.15);opacity:0}}
+@keyframes canUp{from{transform:translateY(46%) scale(.86);opacity:0}}
+@keyframes canFan{from{transform:translateX(var(--from)) rotate(var(--spin)) scale(.86);opacity:0}}
+@keyframes float{50%{transform:translateY(-20px) rotate(var(--sway,0deg))}}
+@keyframes shine{0%{transform:translateX(-190%) skewX(-16deg)}22%,100%{transform:translateX(300%) skewX(-16deg)}}
+.bubbles{--rise:-580px;position:absolute;inset:0;pointer-events:none}
+.bubbles span{position:absolute;bottom:-20px;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 12%,color-mix(in srgb,var(--accent) 22%,transparent) 34%,color-mix(in srgb,var(--accent) 62%,transparent) 100%);opacity:0;animation:rise linear infinite}
+.bubbles span:nth-child(3n){z-index:3}
+@keyframes rise{0%{transform:translate(0,0) scale(.4);opacity:0}12%{opacity:.9}35%{transform:translate(16px,calc(var(--rise)*.35)) scale(.8)}65%{transform:translate(-14px,calc(var(--rise)*.65)) scale(1)}85%{opacity:.75}100%{transform:translate(10px,var(--rise)) scale(1.12);opacity:0}}
+.hero.rest .stage *{animation-play-state:paused!important}
 .strip{border-block:1px solid var(--line);background:var(--surface)}
 .strip .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:0}
 .strip .wrap>div{padding:22px 16px;border-left:1px solid var(--line);display:grid;gap:4px;align-content:start;min-width:0}
 .strip .wrap>div:first-child{border-left:0;padding-left:0}
 .strip b{font:800 clamp(34px,3.4vw,46px)/.9 var(--display);font-style:italic;font-variant-numeric:tabular-nums;white-space:nowrap}
 .strip span{font-size:14px;color:var(--muted);line-height:1.3}
-@media (min-width:901px) and (max-width:1270px){.hero-cans img{height:37vw}.hero-cans .side{height:32.3vw}}
+@media (min-width:901px) and (max-width:1270px){.can img{height:37vw}.can.side img{height:32.3vw}}
 @media (max-width:900px){
   .hero .wrap{grid-template-columns:minmax(0,1fr)}
   .stage{min-height:340px}
+  .bubbles{--rise:-370px}
   .strip .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip .wrap>div{border-left:0;border-top:1px solid var(--line);padding:16px 12px 16px 0}
   .strip .wrap>div:nth-child(even){padding-left:16px;border-left:1px solid var(--line)}
@@ -481,7 +511,7 @@ footer .legal a:hover{color:var(--band-ink);text-decoration:underline}
 html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html[lang="en"] footer [data-ll="en"]{color:var(--band-ink);font-weight:600}
 @media (max-width:900px){footer .wrap{flex-direction:column;align-items:flex-start}footer .legal{margin-left:0;flex-direction:column;align-items:flex-start;gap:10px}}
 
-@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
 </head>
@@ -531,9 +561,11 @@ html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html
       </div>
     </div>
     <div class="stage">
-      <div class="gem"></div>
+      <div class="glow"></div>
+      <div class="gem-w"><div class="gem-f"><div class="gem"></div></div></div>
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="bubbles" id="bubbles"></div>
-      <div class="hero-cans" id="heroCans"><img width="300" height="786" src="./img/anarfresh-045.webp" alt="Anarfresh, гранат, банка 0,45 л" decoding="async" class="side l"><img width="300" height="786" src="./img/mustang-classic.webp" alt="Mustang Energy Classic, банка 0,45 л" decoding="async" class="main"><img width="300" height="786" src="./img/moxito-lime.webp" alt="Moxito Lime &amp; Mint, банка 0,45 л" decoding="async" class="side r"></div>
+      <div class="hero-cans" id="heroCans"><span class="can side l"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/anarfresh-045.webp" alt="Anarfresh, гранат, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span><span class="can main"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/mustang-classic.webp" alt="Mustang Energy Classic, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span><span class="can side r"><span class="can-in"><span class="can-fl"><img width="300" height="786" src="./img/moxito-lime.webp" alt="Moxito Lime &amp; Mint, банка 0,45 л" decoding="async"><span class="shine" aria-hidden="true"><i></i></span></span></span></span></div>
     </div>
   </div>
   <div class="strip">
@@ -1549,7 +1581,17 @@ telEl.addEventListener("blur", () => { if (touched || phoneDigits().length) chec
 /* ---------- menu, bubbles, boot ---------- */
 $("#burger").addEventListener("click", () => { const o = $("#nav").classList.toggle("open"); $("#burger").setAttribute("aria-expanded", o); });
 $$("#nav a").forEach(a => a.addEventListener("click", () => { $("#nav").classList.remove("open"); $("#burger").setAttribute("aria-expanded", false); }));
-$("#bubbles").innerHTML = Array.from({ length: 14 }, (_, i) => { const s = 8 + (i * 7) % 18; return `<span style="left:${6 + (i * 37) % 88}%;width:${s}px;height:${s}px;animation-duration:${6 + (i * 3) % 7}s;animation-delay:-${(i * 1.7) % 9}s"></span>`; }).join("");
+$("#bubbles").innerHTML = Array.from({ length: innerWidth < 700 ? 10 : 18 }, (_, i) => { const s = 10 + (i * 11) % 24; return `<span style="left:${4 + (i * 37) % 92}%;width:${s}px;height:${s}px;animation-duration:${4.5 + (i * 3) % 5}s;animation-delay:-${(i * 1.7) % 9}s"></span>`; }).join("");
+/* hero motion: paused when scrolled away; cans follow the mouse a little (desktop only) */
+{
+  const hero = $(".hero"), stage = $(".stage");
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => hero.classList.toggle("rest", !e.isIntersecting), { threshold: .12 }).observe(stage);
+  if (matchMedia("(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)").matches) {
+    let q = 0, x = 0, y = 0;
+    hero.addEventListener("pointermove", e => { x = e.clientX; y = e.clientY; if (!q) q = requestAnimationFrame(() => { q = 0; stage.style.setProperty("--mx", (x / innerWidth * 2 - 1).toFixed(2)); stage.style.setProperty("--my", (y / innerHeight * 2 - 1).toFixed(2)); }); }, { passive: true });
+    hero.addEventListener("pointerleave", () => { stage.style.setProperty("--mx", 0); stage.style.setProperty("--my", 0); });
+  }
+}
 /* явный выбор языка: важнее языка телефона (см. LANG_REDIRECT в build_seo.py) */
 $$(".langs button,[data-ll]").forEach(b => b.addEventListener("click", () => { try { localStorage.setItem("aqd-lang-pick", b.dataset.lang || b.dataset.ll); } catch (e) {} }, true));
 const forced = document.documentElement.dataset.lang;
