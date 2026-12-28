@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru" data-lang="ru" data-base="./"><head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kBLECfQVhmvQnerffM4YzCQBwU6I578iePUu7FuFr98=' 'sha256-zjQwicULpUDr9ZzeaVspB7R3H43WezZ6jZrJSp4aVgE=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-aODP+Lltxap9q3Mnt4VifJayk7HHHMUGcfRRTL/hkPs=' 'sha256-kBLECfQVhmvQnerffM4YzCQBwU6I578iePUu7FuFr98=' https://www.googletagmanager.com https://mc.yandex.ru https://yastatic.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://mc.yandex.ru https://mc.yandex.com https://yastatic.net; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 (function () {
@@ -278,14 +278,18 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
 @media (max-width:900px){.formats{grid-template-columns:minmax(0,1fr)}.lineup{height:250px}}
 
 /* portfolio */
-.pf{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+/* 16 карточек + широкая «Ваш напиток»: --cta = сколько колонок ей осталось в последнем ряду */
+.pf{--cta:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+@media (max-width:1099px){.pf{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:859px){.pf{--cta:2;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.pf{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pf-item{margin:0;border-radius:18px;background:var(--surface);border:1px solid var(--line);overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0;transition:transform .2s,border-color .2s}
 .pf-item:hover{transform:translateY(-4px);border-color:var(--accent)}
 .pf-shot{height:280px;display:flex;align-items:flex-end;justify-content:center;padding:18px 12px 14px;background:var(--shot)}
 .pf-shot img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 14px 12px rgba(3,30,33,.28))}
 .pf-item figcaption{padding:14px 16px 16px;display:grid;gap:2px;align-content:start}
 .pf-item b{font:800 23px/.95 var(--display);font-style:italic;text-transform:uppercase;overflow-wrap:anywhere}
-.pf-cta{grid-template-rows:none;align-content:center;justify-items:center;text-align:center;gap:10px;padding:24px 16px;min-height:240px;background:none;border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);text-decoration:none;color:var(--ink)}
+.pf-cta{grid-column:span var(--cta);grid-template-rows:none;align-content:center;justify-items:center;text-align:center;gap:10px;padding:24px 16px;min-height:180px;background:none;border:2px dashed color-mix(in srgb,var(--accent) 55%,transparent);text-decoration:none;color:var(--ink)}
 .pf-cta:hover{background:var(--surface)}
 .pf-cta i{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--on-accent);font:500 30px/1 var(--body)}
 .pf-item span{font-size:14.5px;color:var(--muted)}
@@ -672,6 +676,13 @@ html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html
     <div class="pf">
         <figure class="pf-item"><div class="pf-shot"><img width="300" height="786" src="./img/mustang-classic.webp" alt="Mustang Energy Classic, энергетик 0,45 L" loading="lazy" decoding="async"></div><figcaption><b>Mustang Energy</b><span data-i18n="pf.classic">Classic, энергетик</span><small>0,45 L</small></figcaption></figure>
         <figure class="pf-item"><div class="pf-shot"><img width="300" height="786" src="./img/mustang-exotic.webp" alt="Mustang Energy Exotic, энергетик 0,45 L" loading="lazy" decoding="async"></div><figcaption><b>Mustang Energy</b><span data-i18n="pf.exotic">Exotic, энергетик</span><small>0,45 L</small></figcaption></figure>
+        <figure class="pf-item"><div class="pf-shot"><img width="277" height="786" src="./img/khabib-energy.webp" alt="Khabib Energy Drink 0,45 L" loading="lazy" decoding="async"></div><figcaption><b>Khabib</b><span data-i18n="pf.kh">энергетик</span><small>0,45 L</small></figcaption></figure>
+        <figure class="pf-item"><div class="pf-shot"><img width="294" height="786" src="./img/bigbear-ginseng.webp" alt="Big Bear Ginseng Energy Drink 0,45 L" loading="lazy" decoding="async"></div><figcaption><b>Big Bear</b><span data-i18n="pf.bbg">Ginseng, энергетик</span><small>0,45 L</small></figcaption></figure>
+        <figure class="pf-item"><div class="pf-shot"><img width="280" height="536" src="./img/bigbear-mojito.webp" alt="Big Bear Classic Mojito 0,33 L" loading="lazy" decoding="async"></div><figcaption><b>Big Bear</b><span data-i18n="pf.bbm">мохито классический</span><small>0,33 L</small></figcaption></figure>
+        <figure class="pf-item"><div class="pf-shot"><img width="281" height="536" src="./img/bigbear-strawberry.webp" alt="Big Bear Mix Mojito Strawberry 0,33 L" loading="lazy" decoding="async"></div><figcaption><b>Big Bear</b><span data-i18n="pf.bbs">мохито с клубникой</span><small>0,33 L</small></figcaption></figure>
+        <figure class="pf-item"><div class="pf-shot"><img width="280" height="536" src="./img/bigbear-lemonade.webp" alt="Big Bear Lemonade 0,33 L" loading="lazy" decoding="async"></div><figcaption><b>Big Bear</b><span data-i18n="pf.bbl">лимонад</span><small>0,33 L</small></figcaption></figure>
+        <figure class="pf-item"><div class="pf-shot"><img width="281" height="536" src="./img/bigbear-cherry.webp" alt="Big Bear Cherry 0,33 L" loading="lazy" decoding="async"></div><figcaption><b>Big Bear</b><span data-i18n="pf.bbc">вишня</span><small>0,33 L</small></figcaption></figure>
+        <figure class="pf-item"><div class="pf-shot"><img width="281" height="536" src="./img/bigbear-pomegranate.webp" alt="Big Bear Pomegranate 0,33 L" loading="lazy" decoding="async"></div><figcaption><b>Big Bear</b><span data-i18n="pf.garnet">гранат</span><small>0,33 L</small></figcaption></figure>
         <figure class="pf-item"><div class="pf-shot"><img width="300" height="786" src="./img/anarfresh-045.webp" alt="Anarfresh гранат 0,45 L" loading="lazy" decoding="async"></div><figcaption><b>Anarfresh</b><span data-i18n="pf.garnet">гранат</span><small>0,45 L</small></figcaption></figure>
         <figure class="pf-item"><div class="pf-shot"><img width="300" height="536" src="./img/anarfresh-033.webp" alt="Anarfresh гранат 0,33 L" loading="lazy" decoding="async"></div><figcaption><b>Anarfresh</b><span data-i18n="pf.garnet">гранат</span><small>0,33 L</small></figcaption></figure>
         <figure class="pf-item"><div class="pf-shot"><img width="300" height="786" src="./img/xurmofresh.webp" alt="Xurmofresh финик 0,45 L" loading="lazy" decoding="async"></div><figcaption><b>Xurmofresh</b><span data-i18n="pf.date">финик</span><small>0,45 L</small></figcaption></figure>
@@ -812,7 +823,7 @@ html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html
       <h2 data-i18n="cl.title">С нами сотрудничают</h2>
     </div>
     <div class="clients">
-      <div data-i18n="cl.1">Черноголовка</div><div>Big Beer</div><div>La Cuba</div><div>Khabeeb</div><div>Anar Fresh</div><div>Via Life</div>
+      <div data-i18n="cl.1">Черноголовка</div><div>Big Bear</div><div>La Cuba</div><div>Khabib</div><div>Anar Fresh</div><div>Via Life</div>
     </div>
   </div>
 </section>
@@ -1006,7 +1017,7 @@ const T = { ru:{}, uz:{
 "ex.eyebrow":"Eksport","ex.home":"O'zbekiston, Toshkentdagi zavod","ex.dest":"biz jo'natadigan mamlakatlar","ex.title":"uch qit'adagi mamlakatlar","ex.lead":"Hujjat va markirovkani manzil mamlakati talablariga moslab tayyorlaymiz va paletlarda jo'natamiz.",
 "rg.cis":"MDH va Markaziy Osiyo","rg.eu":"Yevropa","rg.as":"Osiyo","rg.na":"Shimoliy Amerika",
 "ct.US":"AQSh","ct.KR":"Koreya","ct.SE":"Shvetsiya","ct.DE":"Germaniya","ct.FR":"Fransiya","ct.LT":"Litva","ct.LV":"Latviya","ct.TM":"Turkmaniston","ct.RU":"Rossiya","ct.KZ":"Qozog'iston","ct.KG":"Qirg'iziston","ct.TJ":"Tojikiston",
-"mx.eyebrow":"O'z markalarimiz","mx.title":"Moxito va ZAM ZAM","mx.lead":"Alyuminiy bankadagi alkogolsiz gazlangan moxito. 2024-yil oxiridan beri O'zbekiston javonlarida, Uzum Market va Bigmartda sotiladi.","zz.lead":"Manbaning chuqur qatlamlaridan olingan, Zam-Zam suvi qo'shilgan gazsiz ichimlik suvi. Umumiy minerallashuv 0,2–0,4 g/l.","zz.5":"Idish","zz.del":"Yetkazib berish","nav.pf":"Portfolio","pf.eyebrow":"Portfolio","pf.title":"Liniyamizdagi ichimliklar","pf.lead":"Mijoz brendlar va o'z markalarimiz uchun quyadigan energetiklar, limonadlar va suv.","pf.classic":"Classic, energetik","pf.exotic":"Exotic, energetik","pf.garnet":"anor","pf.date":"xurmo","pf.mint":"Lime & Mint","pf.straw":"Lime & Strawberry","pf.water":"ichimlik suvi","pf.own":"o'z markamiz",
+"mx.eyebrow":"O'z markalarimiz","mx.title":"Moxito va ZAM ZAM","mx.lead":"Alyuminiy bankadagi alkogolsiz gazlangan moxito. 2024-yil oxiridan beri O'zbekiston javonlarida, Uzum Market va Bigmartda sotiladi.","zz.lead":"Manbaning chuqur qatlamlaridan olingan, Zam-Zam suvi qo'shilgan gazsiz ichimlik suvi. Umumiy minerallashuv 0,2–0,4 g/l.","zz.5":"Idish","zz.del":"Yetkazib berish","nav.pf":"Portfolio","pf.eyebrow":"Portfolio","pf.title":"Liniyamizdagi ichimliklar","pf.lead":"Mijoz brendlar va o'z markalarimiz uchun quyadigan energetiklar, limonadlar va suv.","pf.kh":"energetik","pf.bbg":"Ginseng, energetik","pf.bbm":"klassik moxito","pf.bbs":"qulupnayli moxito","pf.bbl":"limonad","pf.bbc":"olcha","pf.classic":"Classic, energetik","pf.exotic":"Exotic, energetik","pf.garnet":"anor","pf.date":"xurmo","pf.mint":"Lime & Mint","pf.straw":"Lime & Strawberry","pf.water":"ichimlik suvi","pf.own":"o'z markamiz",
 "fl.mint":"Limon va yalpiz","fl.berry":"Limon va qulupnay","fl.garnet":"Anor",
 "fq.eyebrow":"Savollar","fq.title":"Asosiysi qisqacha",
 "q1":"Minimal buyurtma qancha?","a1":"Minimal buyurtma 300 000 banka, bitta quyishning minimal hajmi 25 000 banka. Idishdagi suv uchun hajm alohida kelishiladi.",
@@ -1063,7 +1074,7 @@ const T = { ru:{}, uz:{
 "ex.eyebrow":"Export","ex.home":"Uzbekistan, our plant in Tashkent","ex.dest":"countries we ship to","ex.title":"countries on three continents","ex.lead":"We prepare documents and marking for the destination country and ship by the pallet.",
 "rg.cis":"CIS and Central Asia","rg.eu":"Europe","rg.as":"Asia","rg.na":"North America",
 "ct.US":"United States","ct.KR":"Korea","ct.SE":"Sweden","ct.DE":"Germany","ct.FR":"France","ct.LT":"Lithuania","ct.LV":"Latvia","ct.TM":"Turkmenistan","ct.RU":"Russia","ct.KZ":"Kazakhstan","ct.KG":"Kyrgyzstan","ct.TJ":"Tajikistan",
-"mx.eyebrow":"Our own brands","mx.title":"Moxito and ZAM ZAM","mx.lead":"A non-alcoholic sparkling mojito in an aluminium can, on shelves in Uzbekistan since late 2024 and sold on Uzum Market and Bigmart.","zz.lead":"Still drinking water from deep source layers, with Zamzam water added. Total mineralisation 0.2–0.4 g/L.","zz.5":"Bottle","zz.del":"Delivery","nav.pf":"Portfolio","pf.eyebrow":"Portfolio","pf.title":"Drinks from our line","pf.lead":"Energy drinks, lemonades and water we fill for client brands and for our own brands.","pf.classic":"Classic, energy drink","pf.exotic":"Exotic, energy drink","pf.garnet":"pomegranate","pf.date":"date","pf.mint":"Lime & Mint","pf.straw":"Lime & Strawberry","pf.water":"drinking water","pf.own":"own brand",
+"mx.eyebrow":"Our own brands","mx.title":"Moxito and ZAM ZAM","mx.lead":"A non-alcoholic sparkling mojito in an aluminium can, on shelves in Uzbekistan since late 2024 and sold on Uzum Market and Bigmart.","zz.lead":"Still drinking water from deep source layers, with Zamzam water added. Total mineralisation 0.2–0.4 g/L.","zz.5":"Bottle","zz.del":"Delivery","nav.pf":"Portfolio","pf.eyebrow":"Portfolio","pf.title":"Drinks from our line","pf.lead":"Energy drinks, lemonades and water we fill for client brands and for our own brands.","pf.kh":"energy drink","pf.bbg":"Ginseng, energy drink","pf.bbm":"classic mojito","pf.bbs":"strawberry mojito","pf.bbl":"lemonade","pf.bbc":"cherry","pf.classic":"Classic, energy drink","pf.exotic":"Exotic, energy drink","pf.garnet":"pomegranate","pf.date":"date","pf.mint":"Lime & Mint","pf.straw":"Lime & Strawberry","pf.water":"drinking water","pf.own":"own brand",
 "fl.mint":"Lemon & Mint","fl.berry":"Lemon & Strawberry","fl.garnet":"Pomegranate",
 "fq.eyebrow":"Questions","fq.title":"The short version",
 "q1":"What is the minimum order?","a1":"The minimum order is 300,000 cans, and the minimum filling run is 25,000 cans. Volumes for bottled water are agreed separately.",
