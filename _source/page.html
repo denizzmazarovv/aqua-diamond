@@ -405,11 +405,16 @@ h1 .eyebrow{text-wrap:wrap;overflow-wrap:normal}
 .cgrid b{font-size:19px;line-height:1.3;overflow-wrap:anywhere}
 .cgrid a{font-size:15px;font-weight:600}
 footer{background:var(--band);color:var(--band-muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;padding-block:26px}
-footer .flogo{display:block;width:132px;height:132px;border-radius:18px}
-footer .legal{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
-footer .legal a{color:var(--band-ink)}
-footer .about-co{flex-basis:100%;order:3;max-width:90ch;font-size:13.5px;line-height:1.55;margin:0}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding-block:24px}
+footer .logo{color:var(--band-ink);font-size:22px}
+footer .logo img{width:36px;height:36px;border-radius:9px;box-shadow:none}
+footer .copy{margin:0}
+footer .legal,footer .ll{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}
+footer .legal{margin-left:auto;gap:8px 32px}
+footer .legal a{color:var(--band-muted);text-decoration:none;padding-block:4px}
+footer .legal a:hover{color:var(--band-ink);text-decoration:underline}
+html[lang="ru"] footer [data-ll="ru"],html[lang="uz"] footer [data-ll="uz"],html[lang="en"] footer [data-ll="en"]{color:var(--band-ink);font-weight:600}
+@media (max-width:900px){footer .wrap{flex-direction:column;align-items:flex-start}footer .legal{margin-left:0;flex-direction:column;align-items:flex-start;gap:10px}}
 
 @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
@@ -819,10 +824,9 @@ footer .about-co{flex-basis:100%;order:3;max-width:90ch;font-size:13.5px;line-he
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="i-tg" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></symbol></svg>
 <footer>
   <div class="wrap">
-    <img class="flogo" src="img/brand/logo-320.webp" width="132" height="132" alt="AQUA DIAMOND" loading="lazy">
-    <p class="about-co" data-i18n="about.co">ООО «AQUADIAMOND» — производитель безалкогольных напитков в Ташкенте. Контрактный розлив энергетиков, лимонадов и газированных напитков в алюминиевую банку 0,33 и 0,45 л, питьевая вода в бутылях 5, 10 и 19 л, собственная марка Moxito. Поставки по Узбекистану и экспорт в 12 стран.</p>
-    <span data-i18n="foot">© 2026 ООО «AQUADIAMOND». Ташкент, Узбекистан. Контрактный розлив напитков.</span>
-    <span class="legal"><span id="legalLine"></span><a href="privacy/" data-i18n="foot.privacy">Политика конфиденциальности</a><a href="./" hreflang="ru" lang="ru" data-ll="ru">Русский</a><a href="uz/" hreflang="uz" lang="uz" data-ll="uz">O'zbekcha</a><a href="en/" hreflang="en" lang="en" data-ll="en">English</a></span>
+    <a class="logo" href="#top" aria-label="AQUADIAMOND"><img src="img/brand/emblem-96.webp" width="36" height="36" alt="" loading="lazy"><span>AQUADIAMOND</span></a>
+    <p class="copy"><span data-i18n="foot">© 2026 ООО «AQUADIAMOND»</span><span id="legalLine"></span></p>
+    <nav class="legal" aria-label="Footer"><a href="privacy/" data-i18n="foot.privacy">Политика конфиденциальности</a><span class="ll"><a href="./" hreflang="ru" lang="ru" data-ll="ru">Русский</a><a href="uz/" hreflang="uz" lang="uz" data-ll="uz">O'zbekcha</a><a href="en/" hreflang="en" lang="en" data-ll="en">English</a></span></nav>
   </div>
 </footer>
 
@@ -834,7 +838,6 @@ const CONFIG = {
   phone: "+998 99 369 07 70", // например "+998 90 123 45 67": появится в шапке и в «Контактах»
   telegram: "shaxzod0770", // username для заявок без @ (например "aquadiamond_sales"): все кнопки «Написать в Telegram»
   address: "",     // точный адрес завода; пусто = «г. Ташкент, Узбекистан»
-  legalName: "ООО «AQUADIAMOND»",
   inn: "",         // ИНН (STIR) из 9 цифр — появится в подвале сайта и в политике конфиденциальности
   legalAddress: "", // юридический адрес из свидетельства о регистрации
   formEndpoint: "https://script.google.com/macros/s/AKfycbwRF4WyEygI9XIiH5YZDibL5Rats1PrsIsqySOKJT5etWd8t44Pvjwq59CzryVBgssgXg/exec", // адрес веб-приложения Google Apps Script (…/exec): заявки уходят в таблицу и в Telegram
@@ -900,8 +903,8 @@ const T = { ru:{}, uz:{
 "q7":"O'z savdo belgim ostida ichimlik chiqarish mumkinmi (Private Label)?","a7":"Ha. AQUADIAMOND energetik, limonad va gazli ichimliklarni buyurtmachi markasi ostida quyadi: uning retsepti bo'yicha yoki retsept va banka dizaynini biz ishlab chiqib.","ab.eyebrow":"Kompaniya haqida","ab.title":"AQUADIAMOND — O'zbekistondagi ichimliklar ishlab chiqaruvchi","ab.lead":"«AQUADIAMOND» MChJ (Aqua Diamond) — Toshkentdagi alkogolsiz ichimliklar ishlab chiqaruvchi korxona. Biz o'z markalarimiz Moxito va ZAM ZAM ostida ichimliklar chiqaramiz va shartnoma asosida quyish bilan shug'ullanamiz: energetik, limonad va gazli ichimliklarni buyurtmachi savdo belgisi ostida (Private Label) ishlab chiqaramiz.","ab.1.k":"Ishlab chiqarish","ab.1.d":"Toshkentda uchta quyish liniyasi, bitta liniya quvvati sutkasiga 300 000 dan ortiq banka. Minimal buyurtma 300 000 banka, bitta quyishning minimal hajmi 25 000 banka.","ab.2.k":"Mahsulotlar","ab.2.d":"0,33 l, 0,33 l slim va 0,45 l alyuminiy bankadagi energetiklar, limonadlar va gazli ichimliklar; 5, 10 va 19 l idishlarda gazsiz ichimlik suvi. <a href=\"#formats\">Idish formatlari</a>","ab.3.k":"Xizmatlar","ab.3.d":"Retsept ishlab chiqish, banka dizayni, xomashyo va idish xaridi, quyish, Asl belgisi markirovkasi va jo'natish. <a href=\"#calc\">Partiyani hisoblash</a>","ab.4.k":"Geografiya","ab.4.d":"O'zbekiston bo'ylab yetkazib berish va 12 mamlakatga eksport, jumladan Qozog'iston, Rossiya, Germaniya, Koreya va AQSh. <a href=\"#export\">Eksport xaritasi</a>","q6":"Chet elga jo'natasizmi?","a6":"Ha, mahsulot 12 mamlakatga ketadi: Qozog'iston va Rossiyadan Germaniya, Koreya va AQShgacha.",
 "ct.eyebrow":"Aloqa","ct.title":"Ichimligingizni muhokama qilamiz","ct.lead":"Qo'ng'iroq qiling yoki Telegramda yozing: shartlar haqida aytamiz va partiyani hisoblaymiz.",
 "ct.addr":"Manzil","ct.addr.v":"Toshkent sh., O'zbekiston","ct.map":"Xaritada ochish →","ct.phone":"Savdo bo'limi","ct.hours":"Ish vaqti","ct.follow":"Profilni ochish →",
-"about.co":"«AQUADIAMOND» MChJ — Toshkentdagi alkogolsiz ichimliklar ishlab chiqaruvchisi. Energetik, limonad va gazli ichimliklarni 0,33 va 0,45 l alyuminiy bankaga shartnoma asosida quyish, 5, 10 va 19 l idishlarda ichimlik suvi, o'z markamiz Moxito. O'zbekiston bo'ylab yetkazib berish va 12 mamlakatga eksport.",
-"foot":"© 2026 «AQUADIAMOND» MChJ. Toshkent, O'zbekiston. Ichimliklarni shartnoma asosida quyish.",
+
+"foot":"© 2026 «AQUADIAMOND» MChJ",
 "sum.title":"Quyishga buyurtma — AQUADIAMOND","sum.kind":"Ichimlik","sum.can":"Banka","sum.qty":"Soni","sum.name":"Ism","sum.phone":"Telefon","sum.note":"Izoh","sum.cans":"banka",
 }, en:{
 "nav.bottling":"Bottling","nav.formats":"Packaging","nav.price":"Estimate","nav.export":"Export","nav.contacts":"Contact",
@@ -957,8 +960,8 @@ const T = { ru:{}, uz:{
 "q7":"Can you produce a drink under my own brand (private label)?","a7":"Yes. AQUADIAMOND fills energy drinks, lemonades and sodas under the client's brand, to the client's recipe or with recipe and can design developed by us.","ab.eyebrow":"About","ab.title":"AQUADIAMOND, a beverage manufacturer in Uzbekistan","ab.lead":"AQUADIAMOND LLC (Aqua Diamond) is a soft drink plant in Tashkent, Uzbekistan. We make drinks under our own brands Moxito and ZAM ZAM and offer beverage contract manufacturing: energy drinks, lemonades and sodas filled under the client's brand (private label).","ab.1.k":"Production","ab.1.d":"Three filling lines in Tashkent; one line fills more than 300,000 cans a day. Minimum order: 300,000 cans; minimum filling run: 25,000 cans.","ab.2.k":"Products","ab.2.d":"Energy drinks, lemonades and sodas in 0.33 L, 0.33 L slim and 0.45 L aluminium cans; still drinking water in 5, 10 and 19 L bottles. <a href=\"#formats\">Packaging formats</a>","ab.3.k":"Services","ab.3.d":"Recipe development, can design, sourcing of ingredients and packaging, filling, Asl belgisi marking and shipping. <a href=\"#calc\">Estimate a batch</a>","ab.4.k":"Markets","ab.4.d":"Supply across Uzbekistan and export to 12 countries, including Kazakhstan, Russia, Germany, Korea and the USA. <a href=\"#export\">Export map</a>","q6":"Do you ship abroad?","a6":"Yes, our products go to 12 countries, from Kazakhstan and Russia to Germany, Korea and the USA.",
 "ct.eyebrow":"Contact","ct.title":"Let's talk about your drink","ct.lead":"Call or message us on Telegram: we'll explain the terms and estimate your batch.",
 "ct.addr":"Address","ct.addr.v":"Tashkent, Uzbekistan","ct.map":"Open in maps →","ct.phone":"Sales","ct.hours":"Opening hours","ct.follow":"Open profile →",
-"about.co":"AQUADIAMOND LLC is a soft drink manufacturer in Tashkent, Uzbekistan: contract filling of energy drinks, lemonades and sodas in 0.33 and 0.45 L aluminium cans, drinking water in 5, 10 and 19 L bottles, and our own Moxito brand. Supply across Uzbekistan and export to 12 countries.",
-"foot":"© 2026 AQUADIAMOND LLC. Tashkent, Uzbekistan. Contract beverage bottling.",
+
+"foot":"© 2026 AQUADIAMOND LLC",
 "sum.title":"Bottling request — AQUADIAMOND","sum.kind":"Drink","sum.can":"Can","sum.qty":"Quantity","sum.name":"Name","sum.phone":"Phone","sum.note":"Comment","sum.cans":"cans",
 }};
 Object.assign(T.ru, {"f.e.phone":"Введите номер полностью, например: {ex}","f.e.rate":"Заявка уже отправлена. Повторно можно отправить через минуту.","f.cc":"Код страны","f.cc.search":"Поиск страны или кода","f.cc.none":"Ничего не найдено","tg.msg":"Здравствуйте! Я с сайта aquadiamond.uz, хотел уточнить детали.","f.copied":"Скопировано","f.sending":"Отправляем…","l.inn":"ИНН","u.mln":"млн","u.bln":"млрд","u.h":"ч","u.d":"сут",
@@ -1146,7 +1149,7 @@ function applyConfig(){
     const m = $("#c-map"); m.hidden = false; m.href = "https://yandex.uz/maps/?text=" + encodeURIComponent(CONFIG.address);
   }
   if (CONFIG.hours) { $("#c-hours").textContent = CONFIG.hours; $("#c-hours-box").hidden = false; }
-  $("#legalLine").textContent = [CONFIG.legalName, CONFIG.inn ? t("l.inn") + " " + CONFIG.inn : "", CONFIG.legalAddress].filter(Boolean).join(" · ");
+  $("#legalLine").textContent = [CONFIG.inn ? t("l.inn") + " " + CONFIG.inn : "", CONFIG.legalAddress].filter(Boolean).map(x => " · " + x).join("");
 }
 
 /* ---------- calculator ---------- */
